@@ -1,0 +1,159 @@
+/* ─── TAILWIND DIRECTIVES ─────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── BASE ────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    /* Prevent horizontal overflow on all screens */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    /* Remove tap highlight on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold leading-tight;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+
+  /* Minimum touch target size (WCAG 2.5.5) */
+  button, a, [role="tab"], [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Override for inline/icon-only elements that don't need full 44px */
+  .touch-auto {
+    min-height: unset;
+    min-width: unset;
+  }
+}
+
+/* ─── COMPONENTS ──────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-lg shadow-card border border-slate-100;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-xl shadow-elevated border border-slate-100;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply rounded bg-slate-200;
+    background: linear-gradient(
+      90deg,
+      theme('colors.slate.200') 25%,
+      theme('colors.slate.100') 50%,
+      theme('colors.slate.200') 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* Risk badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .badge-low      { @apply bg-heat-low/10      text-heat-low; }
+  .badge-moderate { @apply bg-heat-moderate/10 text-heat-moderate; }
+  .badge-high     { @apply bg-heat-high/10     text-heat-high; }
+  .badge-critical { @apply bg-heat-critical/10 text-heat-critical; }
+  .badge-extreme  { @apply bg-heat-extreme/10  text-heat-extreme; }
+
+  /* Button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded font-medium text-sm transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-600 active:bg-primary-700;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-700 hover:bg-slate-100 active:bg-slate-200;
+  }
+
+  .btn-success {
+    @apply btn bg-success text-white hover:bg-green-700 active:bg-green-800;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-slate-100;
+  }
+
+  /* Stat row */
+  .stat-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wide;
+  }
+
+  .stat-value {
+    @apply text-sm font-semibold text-slate-900;
+  }
+}
+
+/* ─── UTILITIES ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Shimmer keyframe */
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.slate.200') transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-200;
+  }
+
+  /* Number display for big cost figures */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Data density */
+  .data-row {
+    @apply flex items-center justify-between py-2 border-b border-slate-100 last:border-0;
+  }
+}
